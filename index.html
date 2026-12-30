@@ -39,11 +39,15 @@
     .benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}.benefit{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}.benefit b{display:block;margin-top:7px;font-size:14px}.benefit span{font-size:25px}
     footer{text-align:center;padding:24px;color:#64748b;font-size:13px}
     @media(max-width:760px){.navlinks{display:none}.hero-in{grid-template-columns:1fr;padding:38px 22px}.hero-art{min-height:150px}.art-card{padding:18px}.art-card .emoji{font-size:52px}.cards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.uploadgrid{grid-template-columns:1fr}.benefits{grid-template-columns:repeat(2,1fr)}.wrap{padding-top:25px}.feature{min-height:220px}}
-  </style>
+  
+/* Larger website brand title */
+.brand-title{font-size:clamp(30px,5vw,44px)!important;}
+</style>
 </head>
 <body>
 <header class="top"><nav class="nav">
-  <div class="brand"><div class="logo">📚</div><div>AI Tichki<small>EDUCATION STUDIO</small></div></div>
+  <div class="brand"><div class="logo">📚</div>
+<div class="header-credit" style="text-align:right;color:#d60000;font-weight:800;font-size:clamp(11px,1.7vw,15px);padding:0 18px 6px;">Madhukar Mali, Solapur</div><div>AI Tichki<small>EDUCATION STUDIO</small></div></div>
   <div class="navlinks"><span>मुख्यपृष्ठ</span><a href="#resources" style="color:inherit;text-decoration:none">शिक्षक परिचय</a><a href="#resources" style="color:inherit;text-decoration:none">बालभारती पुस्तके</a></div>
 </nav></header>
 
@@ -102,9 +106,19 @@
     <p class="sub">शिक्षकांसाठी परिचय आणि इयत्ता १ ली ते ८ वीची अधिकृत पाठ्यपुस्तके.</p>
     <div class="cards" style="grid-template-columns:1fr 1fr">
       <div style="background:linear-gradient(145deg,#eff6ff,#eef2ff);border:1px solid #c7d2fe;border-radius:20px;padding:22px">
-        <div style="font-size:36px">👨‍🏫</div>
-        <h3 style="margin:8px 0;color:#1e3a8a">शिक्षक परिचय</h3>
-        <p style="color:#334155;line-height:1.7;margin:0 0 10px"><b>मधुकर माळी</b><br>प्राथमिक शिक्षक • कवी<br>सोलापूर, महाराष्ट्र</p>
+        <img src="teacher-madhukar.jpg" alt="मधुकर माळी - प्राथमिक शिक्षक व कवी – काव्यकुंज" style="display:block;width:150px;height:170px;object-fit:cover;object-position:center 28%;border-radius:18px;border:3px solid #fff;box-shadow:0 6px 18px rgba(30,58,138,.16);margin:0 auto 14px">
+        <h3 style="margin:8px 0 12px;color:#1e3a8a;text-align:center">शिक्षक परिचय</h3>
+        <div style="text-align:center;color:#1e293b;line-height:1.8;margin:0 0 12px">
+          <div style="font-size:21px;font-weight:800;color:#1e3a8a">मधुकर माळी</div>
+          <div style="font-size:17px;font-weight:700;color:#6d28d9">कवी – काव्यकुंज</div>
+          <div style="font-size:14px;color:#475569">सोलापूर, महाराष्ट्र</div>
+          <div style="text-align:center;margin-top:10px">
+            <a href="https://madukarmali.blogspot.com/p/my-home.html?m=1" target="_self" rel="noopener"
+               style="display:inline-block;padding:9px 18px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;text-decoration:none;font-weight:700">
+              माझा परिचय वाचा
+            </a>
+          </div>
+        </div>
         <p style="font-size:13px;color:#475569;line-height:1.6">तंत्रज्ञानाच्या मदतीने विद्यार्थ्यांचे अध्ययन अधिक आनंददायी, सोपे आणि परिणामकारक करण्याचा प्रयत्न.</p>
       </div>
       <div style="background:linear-gradient(145deg,#ecfdf5,#f0fdfa);border:1px solid #a7f3d0;border-radius:20px;padding:22px">
@@ -112,16 +126,16 @@
         <h3 style="margin:8px 0;color:#065f46">बालभारती पाठ्यपुस्तके</h3>
         <p style="color:#334155;line-height:1.6;font-size:14px">इयत्ता १ ली ते ८ वीची पुस्तके अधिकृत e-बालभारती ग्रंथालयातून निवडा व मोफत PDF डाउनलोड करा.</p>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0">
-          <a class="grade-link" href="https://books.ebalbharati.in/" target="_blank" rel="noopener">१ ली</a>
-          <a class="grade-link" href="https://books.ebalbharati.in/" target="_blank" rel="noopener">२ री</a>
-          <a class="grade-link" href="https://books.ebalbharati.in/" target="_blank" rel="noopener">३ री</a>
-          <a class="grade-link" href="https://books.ebalbharati.in/" target="_blank" rel="noopener">४ थी</a>
-          <a class="grade-link" href="https://books.ebalbharati.in/" target="_blank" rel="noopener">५ वी</a>
-          <a class="grade-link" href="https://books.ebalbharati.in/" target="_blank" rel="noopener">६ वी</a>
-          <a class="grade-link" href="https://books.ebalbharati.in/" target="_blank" rel="noopener">७ वी</a>
-          <a class="grade-link" href="https://books.ebalbharati.in/" target="_blank" rel="noopener">८ वी</a>
+          <a class="grade-link" href="https://ebooks.ebalbharati.in/">१ ली</a>
+          <a class="grade-link" href="https://ebooks.ebalbharati.in/">२ री</a>
+          <a class="grade-link" href="https://ebooks.ebalbharati.in/">३ री</a>
+          <a class="grade-link" href="https://ebooks.ebalbharati.in/">४ थी</a>
+          <a class="grade-link" href="https://ebooks.ebalbharati.in/">५ वी</a>
+          <a class="grade-link" href="https://ebooks.ebalbharati.in/">६ वी</a>
+          <a class="grade-link" href="https://ebooks.ebalbharati.in/">७ वी</a>
+          <a class="grade-link" href="https://ebooks.ebalbharati.in/">८ वी</a>
         </div>
-        <a class="btn green" style="width:100%" href="https://books.ebalbharati.in/" target="_blank" rel="noopener">अधिकृत बालभारती पुस्तके उघडा ↗</a>
+        <a class="btn green" style="width:100%" href="https://ebooks.ebalbharati.in/">अधिकृत बालभारती पुस्तके उघडा ↗</a>
       </div>
     </div>
   </section>
