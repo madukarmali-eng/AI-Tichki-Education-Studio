@@ -1,158 +1,17 @@
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#172554">
-  <title>AI Tichki Education Studio</title>
-  <style>
-    :root{--navy:#172554;--blue:#2563eb;--purple:#6d28d9;--green:#059669;--ink:#172554;--muted:#64748b;--line:#e2e8f0}
-    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:#f5f7ff;color:var(--ink)}
-    .top{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-    .nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:16px;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:850;font-size:20px}.site-logo{width:68px;height:68px;object-fit:contain;flex:0 0 auto}.brand-words{display:flex;flex-direction:column;line-height:1.15}.brand-words span{color:#b91c1c;font-size:clamp(22px,4.5vw,34px);font-weight:900}.brand-words small{display:block;font-size:clamp(11px,2vw,15px);color:#111827;font-weight:600;margin-top:5px}
-    .brand small{display:block;font-size:12px;color:#64748b;font-weight:600}.navlinks{display:flex;gap:20px;color:#334155;font-weight:650;font-size:14px}
-    .hero{background:radial-gradient(circle at 10% 20%,#4f46e5 0,transparent 34%),linear-gradient(115deg,#172554,#312e81 60%,#5b21b6);color:#fff;overflow:hidden}
-    .hero-in{max-width:1180px;margin:auto;padding:55px 24px 60px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:30px}
-    .eyebrow{display:inline-flex;gap:8px;align-items:center;background:#ffffff1c;border:1px solid #ffffff33;border-radius:30px;padding:8px 13px;font-size:13px}
-    h1{font-size:clamp(32px,5vw,54px);line-height:1.18;margin:18px 0 14px;letter-spacing:-1px}.hero p{color:#dbeafe;font-size:17px;line-height:1.7;max-width:650px}
-    .hero-art{min-height:230px;display:grid;place-items:center}.art-card{width:min(100%,360px);padding:28px;border-radius:30px;background:linear-gradient(145deg,#ffffff24,#ffffff0b);border:1px solid #ffffff42;box-shadow:0 25px 60px #0b102d66;text-align:center}
-    .art-card .emoji{font-size:76px}.art-card strong{display:block;font-size:22px;margin-top:10px}.art-card span{color:#dbeafe;font-size:13px}
-    .wrap{max-width:1180px;margin:auto;padding:34px 22px 70px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 18px}.section-head h2{font-size:25px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
-    .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}.feature{border-radius:24px;padding:25px;min-height:250px;color:white;position:relative;overflow:hidden;box-shadow:0 12px 28px #1e293b12}
-    .feature.video{background:linear-gradient(135deg,#2563eb,#5b21b6)}.feature.pdf{background:linear-gradient(135deg,#059669,#047857)}
-    .feature .symbol{font-size:42px}.feature h3{font-size:24px;margin:12px 0 8px}.feature p{margin:0 0 20px;color:#eff6ff;line-height:1.6;max-width:470px}
-    button,.btn{border:0;border-radius:13px;padding:12px 18px;font:inherit;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-    .white-btn{background:white;color:#1e1b4b}.white-btn:hover{transform:translateY(-1px)}
-    .panel{margin-top:25px;background:white;border:1px solid var(--line);border-radius:24px;padding:25px;box-shadow:0 10px 30px #1e293b08}
-    .panel h3{margin:0 0 6px;font-size:21px}.sub{color:var(--muted);font-size:14px;margin:0 0 20px}
-    .formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:12px 13px;font:inherit;background:#fff;color:#0f172a}
-    .uploadgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0}.upload{border:1.5px dashed #a5b4fc;background:#f8faff;border-radius:16px;padding:18px;text-align:center;cursor:pointer;min-height:115px}.upload:hover{background:#eef2ff;border-color:#6366f1}.upload b{display:block;margin:5px 0}.upload span{font-size:12px;color:var(--muted)}.upload input{display:none}
-    .selected{font-size:13px;color:#047857;margin:8px 0 0;overflow-wrap:anywhere}
-    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.primary{background:linear-gradient(100deg,#2563eb,#6d28d9);color:white}.green{background:#059669;color:white}.secondary{background:#eef2ff;color:#3730a3}
-    .notice{background:#fffbeb;border:1px solid #fde68a;border-radius:13px;padding:12px 14px;color:#854d0e;font-size:13px;line-height:1.5;margin-top:16px}
-    .status{display:none;margin-top:15px;border-radius:13px;padding:13px;background:#eff6ff;color:#1e40af;font-size:14px}.status.show{display:block}
-
-    .grade-link{display:grid;place-items:center;text-decoration:none;background:white;color:#065f46;border:1px solid #a7f3d0;border-radius:10px;padding:10px 4px;font-weight:800;font-size:14px}
-    .grade-link:hover{background:#d1fae5}
-
-    .benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}.benefit{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}.benefit b{display:block;margin-top:7px;font-size:14px}.benefit span{font-size:25px}
-    footer{text-align:center;padding:24px;color:#64748b;font-size:13px}
-    @media(max-width:760px){.navlinks{display:none}.hero-in{grid-template-columns:1fr;padding:38px 22px}.hero-art{min-height:150px}.art-card{padding:18px}.art-card .emoji{font-size:52px}.cards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.uploadgrid{grid-template-columns:1fr}.benefits{grid-template-columns:repeat(2,1fr)}.wrap{padding-top:25px}.feature{min-height:220px}}
-  </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tichki Education Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,'Noto Sans Devanagari',sans-serif;background:#f3f6ff;color:#18264d;line-height:1.65}.top{background:#fff;display:flex;align-items:center;gap:14px;padding:12px 18px;box-shadow:0 2px 10px #0001;position:sticky;top:0;z-index:5}.logo{width:86px;height:86px;object-fit:contain;border-radius:50%}.brand{font-size:clamp(22px,5vw,36px);color:#b51212;font-weight:700;line-height:1.2}.by{font-size:16px;color:#111;margin-top:4px}.hero{background:radial-gradient(circle at 15% 40%,#493bc0,#20265f 60%,#5420a0);color:white;padding:52px 5% 60px}.pill{display:inline-block;border:1px solid #ffffff55;background:#ffffff18;border-radius:30px;padding:9px 18px;font-size:17px}.hero h1{font-size:clamp(32px,7vw,54px);line-height:1.35;margin:28px 0 18px}.hero p{font-size:clamp(18px,4vw,25px);color:#e4eaff;max-width:850px}.art{margin:42px auto 0;max-width:720px;text-align:center;padding:35px 15px;border:1px solid #ffffff55;border-radius:30px;background:#ffffff18;font-size:clamp(24px,5vw,40px)}.art small{display:block;font-size:17px}.section{padding:38px 5%}.section h2{font-size:32px;margin:0 0 4px}.muted{color:#6d7890}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:25px}.card{border-radius:30px;padding:28px;color:white;box-shadow:0 10px 25px #17234b18}.video{background:linear-gradient(135deg,#2367e8,#6421b8)}.pdf{background:linear-gradient(135deg,#008f70,#00664f)}.card h3{font-size:27px;margin:8px 0}.card p{font-size:18px}.card button,.action{border:0;border-radius:18px;padding:14px 22px;font-size:18px;font-weight:700;background:white;color:#20264f;cursor:pointer;margin-top:12px}.panel{background:white;border-radius:26px;padding:25px;margin:24px 0;box-shadow:0 5px 22px #1b2a5510}.panel h2{font-size:27px}.field{margin:15px 0}.field label{display:block;font-weight:700;margin-bottom:6px}.field input,.field select{width:100%;padding:13px;border:1px solid #cbd3e4;border-radius:13px;font-size:16px;background:white}.upload{display:block;border:2px dashed #aab8e4;border-radius:20px;padding:22px;text-align:center;margin:14px 0;background:#f9faff;cursor:pointer}.upload strong{display:block;font-size:20px}.upload input{margin-top:12px;max-width:100%}.primary{background:linear-gradient(110deg,#2367e8,#6924c4);color:white}.secondary{background:#edf0ff;color:#22285c}.notice{background:#fff8df;color:#755300;padding:12px;border-radius:12px;margin-top:14px}.teacher{background:#eef3ff;color:#18264d}.teacher a{color:#174fbd;font-weight:bold}.classes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.classes a{padding:10px;text-align:center;background:white;border:1px solid #b7e5d8;border-radius:12px;color:#00684e;text-decoration:none;font-weight:bold}.footer{text-align:center;padding:24px;color:#6d7890}
+</style></head>
 <body>
-<header class="top"><nav class="nav">
-  <div class="brand" style="display:flex;align-items:center;gap:12px">
-    <img class="site-logo" src="./tichki-logo.png" alt="AI Tichki Education Logo">
-    <div style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.15">
-      <div style="color:#b91c1c;font-size:clamp(22px,4.5vw,34px);font-weight:900;letter-spacing:.2px">AI Tichki Education</div>
-      <div style="color:#111827;font-size:clamp(11px,2vw,15px);font-weight:600;margin-top:5px">Madhukar Mali, Solapur</div>
-    </div>
-  </div>
-  <div class="navlinks"><span>मुख्यपृष्ठ</span><a href="#resources" style="color:inherit;text-decoration:none">शिक्षक परिचय</a><a href="#resources" style="color:inherit;text-decoration:none">बालभारती पुस्तके</a></div>
-</nav></header>
-
-<section class="hero"><div class="hero-in">
-  <div><div class="eyebrow">✨ शिक्षक आणि विद्यार्थ्यांसाठी AI स्टुडिओ</div>
-    <h1>तुमचा पाठ अपलोड करा,<br>शिकणे बनवा अधिक सोपे!</h1>
-    <p>PDF, Text किंवा Image मधील अभ्याससाहित्य वापरून शैक्षणिक व्हिडिओ आणि स्वाध्याय PDF तयार करण्यासाठी एकच सोपे व्यासपीठ.</p>
-  </div>
-  <div class="hero-art"><div class="art-card"><div class="emoji">🤖 💻</div><strong>Learn • Create • Grow</strong><span>AI आधारित शैक्षणिक निर्मिती</span></div></div>
-</div></section>
-
-<main class="wrap">
-  <div class="section-head"><div><h2>आपले AI स्टुडिओ</h2><p>खालील दोनपैकी आवश्यक सुविधा निवडा.</p></div></div>
-  <div class="cards">
-    <section class="feature video"><div class="symbol">🎬</div><h3>01. AI व्हिडिओ निर्मिती</h3><p>अपलोड केलेल्या पाठावर आधारित शैक्षणिक व्हिडिओ तयार करा, पाहा आणि MP4 डाउनलोड करा.</p><button class="white-btn" onclick="document.getElementById('videoArea').scrollIntoView({behavior:'smooth'})">व्हिडिओ तयार करा ▶</button></section>
-    <section class="feature pdf"><div class="symbol">📄</div><h3>02. स्वाध्याय PDF निर्मिती</h3><p>पाठावर आधारित प्रश्न, उत्तरे आणि उत्तरसूची तयार करून PDF डाउनलोड करा.</p><button class="white-btn" onclick="document.getElementById('studyArea').scrollIntoView({behavior:'smooth'})">स्वाध्याय तयार करा ↓</button></section>
-  </div>
-
-  <section class="panel" id="videoArea">
-    <h3>🎥 AI व्हिडिओ स्टुडिओ</h3><p class="sub">अभ्याससाहित्य अपलोड करा आणि व्हिडिओसाठी तपशील निवडा.</p>
-    <div class="formgrid">
-      <div class="field"><label for="gradeV">इयत्ता</label><select id="gradeV"><option>इयत्ता 1 ली</option><option>इयत्ता 2 री</option><option>इयत्ता 3 री</option><option selected>इयत्ता 4 थी</option><option>इयत्ता 5 वी</option><option>इयत्ता 6 वी</option><option>इयत्ता 7 वी</option><option>इयत्ता 8 वी</option><option>इयत्ता 9 वी</option><option>इयत्ता 10 वी</option><option>इयत्ता 11 वी</option><option>इयत्ता 12 वी</option></select></div>
-      <div class="field"><label for="subjectV">विषय</label><select id="subjectV"><option>मराठी</option><option>हिंदी</option><option>इंग्रजी</option><option>गणित</option><option>परिसर अभ्यास</option><option>विज्ञान</option><option>इतिहास</option><option>भूगोल</option></select></div>
-      <div class="field"><label for="langV">व्हिडिओची भाषा</label><select id="langV"><option>मराठी</option><option>हिंदी</option><option>इंग्रजी</option></select></div>
-    </div>
-    <div class="field" style="margin-top:15px"><label for="lessonV">धड्याचे नाव</label><input id="lessonV" placeholder="उदा. माझी शाळा"></div>
-    <div class="uploadgrid">
-      <label class="upload">📕<b>PDF अपलोड</b><span>पाठ्यपुस्तक / धडा</span><input type="file" accept=".pdf,application/pdf" onchange="showFile(this,'fileV')"></label>
-      <label class="upload">📝<b>Text अपलोड</b><span>TXT फाइल</span><input type="file" accept=".txt,text/plain" onchange="showFile(this,'fileV')"></label>
-      <label class="upload">🖼️<b>Image अपलोड</b><span>JPG / PNG / WEBP</span><input type="file" accept="image/*" multiple onchange="showFile(this,'fileV')"></label>
-    </div><div id="fileV" class="selected">अद्याप फाइल निवडलेली नाही.</div>
-    <div class="actions"><button class="primary" onclick="notConnected('व्हिडिओ निर्मिती')">AI व्हिडिओ तयार करा</button><button class="secondary" onclick="alert('व्हिडिओ तयार झाल्यानंतर येथे MP4 डाउनलोड बटण उपलब्ध होईल. API जोडणे बाकी आहे.')">MP4 डाउनलोड</button></div>
-    <div class="status" id="videoStatus"></div>
-  </section>
-
-  <section class="panel" id="studyArea">
-    <h3>📝 AI स्वाध्याय PDF स्टुडिओ</h3><p class="sub">तोच पाठ अपलोड करून प्रश्नोत्तरे आणि PDF तयार करण्याची सुविधा.</p>
-    <div class="formgrid">
-      <div class="field"><label for="gradeS">इयत्ता</label><select id="gradeS"><option>इयत्ता 1 ली</option><option>इयत्ता 2 री</option><option>इयत्ता 3 री</option><option selected>इयत्ता 4 थी</option><option>इयत्ता 5 वी</option><option>इयत्ता 6 वी</option><option>इयत्ता 7 वी</option><option>इयत्ता 8 वी</option><option>इयत्ता 9 वी</option><option>इयत्ता 10 वी</option><option>इयत्ता 11 वी</option><option>इयत्ता 12 वी</option></select></div>
-      <div class="field"><label for="subjectS">विषय</label><select id="subjectS"><option>मराठी</option><option>हिंदी</option><option>इंग्रजी</option><option>गणित</option><option>परिसर अभ्यास</option><option>विज्ञान</option><option>इतिहास</option><option>भूगोल</option></select></div>
-      <div class="field"><label for="langS">स्वाध्यायाची भाषा</label><select id="langS"><option>मराठी</option><option>हिंदी</option><option>इंग्रजी</option></select></div>
-    </div>
-    <div class="field" style="margin-top:15px"><label for="lessonS">धड्याचे नाव</label><input id="lessonS" placeholder="उदा. माझी शाळा"></div>
-    <div class="uploadgrid">
-      <label class="upload">📕<b>PDF अपलोड</b><span>पाठ्यपुस्तक / धडा</span><input type="file" accept=".pdf,application/pdf" onchange="showFile(this,'fileS')"></label>
-      <label class="upload">📝<b>Text अपलोड</b><span>TXT फाइल</span><input type="file" accept=".txt,text/plain" onchange="showFile(this,'fileS')"></label>
-      <label class="upload">🖼️<b>Image अपलोड</b><span>JPG / PNG / WEBP</span><input type="file" accept="image/*" multiple onchange="showFile(this,'fileS')"></label>
-    </div><div id="fileS" class="selected">अद्याप फाइल निवडलेली नाही.</div>
-    <div class="actions"><button class="green" onclick="notConnected('स्वाध्याय निर्मिती')">स्वाध्याय तयार करा</button><button class="secondary" onclick="alert('स्वाध्याय तयार झाल्यानंतर येथे PDF डाउनलोड बटण उपलब्ध होईल. API जोडणे बाकी आहे.')">PDF डाउनलोड</button></div>
-    <div class="status" id="studyStatus"></div>
-  </section>
-  <div class="notice">टीप: ही GitHub Pages साठी तयार केलेली वेबसाइटची पहिली आवृत्ती आहे. फाइल निवड, फॉर्म आणि डिझाईन तयार आहेत. प्रत्यक्ष Gemini AI, व्हिडिओ निर्मिती, PDF तयार करणे आणि डाउनलोड सुरू करण्यासाठी सुरक्षित backend/API जोडणे आवश्यक आहे. API Key या वेबसाइटमध्ये थेट ठेवू नका.</div>
-
-  <section class="panel" id="resources">
-    <h3>📚 शिक्षक परिचय आणि बालभारती</h3>
-    <p class="sub">शिक्षकांसाठी परिचय आणि इयत्ता १ ली ते ८ वीची अधिकृत पाठ्यपुस्तके.</p>
-    <div class="cards" style="grid-template-columns:1fr 1fr">
-      <div style="background:linear-gradient(145deg,#eff6ff,#eef2ff);border:1px solid #c7d2fe;border-radius:20px;padding:22px">
-        <img src="teacher-madhukar.jpg" alt="मधुकर माळी - प्राथमिक शिक्षक व कवी – काव्यकुंज" style="display:block;width:150px;height:170px;object-fit:cover;object-position:center 28%;border-radius:18px;border:3px solid #fff;box-shadow:0 6px 18px rgba(30,58,138,.16);margin:0 auto 14px">
-        <h3 style="margin:8px 0 12px;color:#1e3a8a;text-align:center">शिक्षक परिचय</h3>
-        <div style="text-align:center;color:#1e293b;line-height:1.8;margin:0 0 12px">
-          <div style="font-size:21px;font-weight:800;color:#1e3a8a">मधुकर माळी</div>
-          <div style="font-size:17px;font-weight:700;color:#6d28d9">कवी – काव्यकुंज</div>
-          <div style="font-size:14px;color:#475569">सोलापूर, महाराष्ट्र</div>
-          <div style="text-align:center;margin-top:10px">
-            <a href="https://madukarmali.blogspot.com/p/my-home.html?m=1" target="_self" rel="noopener"
-               style="display:inline-block;padding:9px 18px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;text-decoration:none;font-weight:700">
-              माझा परिचय वाचा
-            </a>
-          </div>
-        </div>
-        <p style="font-size:13px;color:#475569;line-height:1.6">तंत्रज्ञानाच्या मदतीने विद्यार्थ्यांचे अध्ययन अधिक आनंददायी, सोपे आणि परिणामकारक करण्याचा प्रयत्न.</p>
-      </div>
-      <div style="background:linear-gradient(145deg,#ecfdf5,#f0fdfa);border:1px solid #a7f3d0;border-radius:20px;padding:22px">
-        <div style="font-size:36px">📖</div>
-        <h3 style="margin:8px 0;color:#065f46">बालभारती पाठ्यपुस्तके</h3>
-        <p style="color:#334155;line-height:1.6;font-size:14px">इयत्ता १ ली ते ८ वीची पुस्तके अधिकृत e-बालभारती ग्रंथालयातून निवडा व मोफत PDF डाउनलोड करा.</p>
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0">
-          <a class="grade-link" href="https://ebooks.ebalbharati.in/">१ ली</a>
-          <a class="grade-link" href="https://ebooks.ebalbharati.in/">२ री</a>
-          <a class="grade-link" href="https://ebooks.ebalbharati.in/">३ री</a>
-          <a class="grade-link" href="https://ebooks.ebalbharati.in/">४ थी</a>
-          <a class="grade-link" href="https://ebooks.ebalbharati.in/">५ वी</a>
-          <a class="grade-link" href="https://ebooks.ebalbharati.in/">६ वी</a>
-          <a class="grade-link" href="https://ebooks.ebalbharati.in/">७ वी</a>
-          <a class="grade-link" href="https://ebooks.ebalbharati.in/">८ वी</a>
-        </div>
-        <a class="btn green" style="width:100%" href="https://ebooks.ebalbharati.in/">अधिकृत बालभारती पुस्तके उघडा ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="benefits"><div class="benefit"><span>🎬</span><b>शैक्षणिक व्हिडिओ</b></div><div class="benefit"><span>📄</span><b>स्वाध्याय PDF</b></div><div class="benefit"><span>⏱️</span><b>वेळेची बचत</b></div><div class="benefit"><span>👩‍🏫</span><b>शिक्षकांसाठी उपयुक्त</b></div></div>
-</main>
-<footer>© 2026 AI Tichki Education Studio · शिक्षणासाठी तंत्रज्ञान</footer>
-<script>
-function showFile(input,target){
-  const box=document.getElementById(target);
-  const files=[...input.files];
-  box.textContent=files.length ? "निवडलेल्या फाइल्स: "+files.map(f=>f.name).join(", ") : "अद्याप फाइल निवडलेली नाही.";
-}
-function notConnected(feature){
-  alert(feature+" साठी Gemini/Video API जोडणे बाकी आहे. ही आवृत्ती वेबसाइटची डिझाईन व फाइल निवड तपासण्यासाठी आहे.");
-}
-</script>
+<header class="top"><img class="logo" src="logo.png" alt="AI Tichki logo"><div><div class="brand">AI Tichki Education</div><div class="by">Madhukar Mali, Solapur</div></div></header>
+<section class="hero"><span class="pill">✨ शिक्षक आणि विद्यार्थ्यांसाठी AI स्टुडिओ</span><h1>तुमचा पाठ अपलोड करा,<br>शिकणे बनवा अधिक सोपे!</h1><p>PDF, Text किंवा Image मधील अभ्याससाहित्य वापरून शैक्षणिक व्हिडिओ आणि स्वाध्याय PDF तयार करण्यासाठी एकच सोपे व्यासपीठ.</p><div class="art">🤖　💻<br>Learn · Create · Grow<small>AI आधारित शैक्षणिक निर्मिती</small></div></section>
+<section class="section"><h2>आपले AI स्टुडिओ</h2><div class="muted">खालील दोनपैकी आवश्यक सुविधा निवडा.</div><div class="cards"><article class="card video"><div style="font-size:48px">🎬</div><h3>01. AI व्हिडिओ निर्मिती</h3><p>अपलोड केलेल्या पाठावर आधारित शैक्षणिक व्हिडिओ तयार करा, पाहा आणि MP4 डाउनलोड करा.</p><button onclick="document.getElementById('videoStudio').scrollIntoView({behavior:'smooth'})">व्हिडिओ तयार करा ▶</button></article><article class="card pdf"><div style="font-size:48px">📄</div><h3>02. स्वाध्याय PDF निर्मिती</h3><p>पाठावर आधारित प्रश्न, उत्तरे आणि उत्तरसूची तयार करून PDF डाउनलोड करा.</p><button onclick="document.getElementById('pdfStudio').scrollIntoView({behavior:'smooth'})">स्वाध्याय तयार करा ↓</button></article></div></section>
+<section class="section" id="videoStudio"><div class="panel"><h2>🎬 AI शैक्षणिक व्हिडिओ स्टुडिओ</h2><p class="muted">पाठ्यपुस्तक / धडा अपलोड करा.</p><div class="field"><label>इयत्ता</label><select><option>इयत्ता निवडा</option><option>१ ली</option><option>२ री</option><option>३ री</option><option>४ थी</option><option>५ वी</option><option>६ वी</option><option>७ वी</option><option>८ वी</option></select></div><div class="field"><label>विषय</label><select><option>विषय निवडा</option><option>मराठी</option><option>हिंदी</option><option>इंग्रजी</option><option>गणित</option><option>परिसर अभ्यास</option><option>विज्ञान</option><option>इतिहास</option></select></div><div class="field"><label>धड्याचे नाव</label><input placeholder="धड्याचे नाव लिहा"></div><div class="field"><label>भाषा</label><select><option>मराठी</option><option>हिंदी</option><option>English</option></select></div><label class="upload">📕<strong>PDF अपलोड</strong><span class="muted">पाठ्यपुस्तक / धडा</span><input type="file" accept=".pdf,application/pdf"></label><label class="upload">📝<strong>Text अपलोड</strong><span class="muted">TXT फाईल</span><input type="file" accept=".txt,text/plain"></label><label class="upload">🖼️<strong>Image अपलोड</strong><span class="muted">JPG / PNG / WEBP</span><input type="file" accept="image/*"></label><button class="action primary" onclick="alert('AI व्हिडिओ निर्मितीसाठी सुरक्षित backend आणि video API जोडणे आवश्यक आहे.')">AI व्हिडिओ तयार करा</button> <button class="action secondary" onclick="alert('व्हिडिओ तयार झाल्यानंतर MP4 डाउनलोड सुविधा backend शी जोडली जाईल.')">MP4 डाउनलोड</button><div class="notice">टीप: सध्या ही वेबसाइटची रचना आहे. प्रत्यक्ष AI व्हिडिओ निर्मिती आणि MP4 डाउनलोड सुरू करण्यासाठी सुरक्षित API/backend जोडणे बाकी आहे.</div></div></section>
+<section class="section" id="pdfStudio"><div class="panel"><h2>📝 AI स्वाध्याय PDF स्टुडिओ</h2><p class="muted">तोच पाठ अपलोड करून प्रश्नोत्तरे आणि PDF तयार करा.</p><div class="field"><label>इयत्ता</label><select><option>इयत्ता निवडा</option><option>१ ली</option><option>२ री</option><option>३ री</option><option>४ थी</option><option>५ वी</option><option>६ वी</option><option>७ वी</option><option>८ वी</option></select></div><div class="field"><label>विषय</label><select><option>विषय निवडा</option><option>मराठी</option><option>हिंदी</option><option>इंग्रजी</option><option>गणित</option><option>परिसर अभ्यास</option><option>विज्ञान</option></select></div><div class="field"><label>धड्याचे नाव</label><input placeholder="धड्याचे नाव लिहा"></div><div class="field"><label>प्रश्नांची संख्या</label><select><option>१० प्रश्न</option><option>१५ प्रश्न</option><option>२० प्रश्न</option><option>२५ प्रश्न</option></select></div><label class="upload">📕<strong>PDF अपलोड</strong><input type="file" accept=".pdf,application/pdf"></label><label class="upload">📝<strong>Text अपलोड</strong><input type="file" accept=".txt,text/plain"></label><label class="upload">🖼️<strong>Image अपलोड</strong><input type="file" accept="image/*"></label><button class="action primary" onclick="alert('स्वाध्याय निर्मितीसाठी AI API आणि PDF backend जोडणे आवश्यक आहे.')">स्वाध्याय तयार करा</button> <button class="action secondary" onclick="alert('PDF तयार झाल्यानंतर डाउनलोड सुविधा सुरू होईल.')">PDF डाउनलोड</button><div class="notice">टीप: प्रत्यक्ष प्रश्ननिर्मिती व PDF डाउनलोडसाठी AI API/backend जोडणे बाकी आहे.</div></div></section>
+<section class="section"><div class="cards"><div class="panel teacher"><h2>👨‍🏫 शिक्षक परिचय</h2><h3>मधुकर माळी</h3><p>प्राथमिक शिक्षक • कवी – काव्यकुंज<br>सोलापूर, महाराष्ट्र</p><p>तंत्रज्ञानाच्या मदतीने विद्यार्थ्यांचे अध्ययन अधिक आनंददायी, सोपे आणि परिणामकारक करण्याचा प्रयत्न.</p><a href="https://madukarmali.blogspot.com/p/my-home.html?m=1" target="_blank" rel="noopener">सविस्तर परिचय वाचा ↗</a></div><div class="panel teacher"><h2>📚 बालभारती पाठ्यपुस्तके</h2><p>इयत्ता १ ली ते ८ वीची पुस्तके अधिकृत ई-बालभारती ग्रंथालयातून निवडा व मोफत PDF डाउनलोड करा.</p><div class="classes"><a href="https://books.ebalbharati.in/" target="_blank">१ ली</a><a href="https://books.ebalbharati.in/" target="_blank">२ री</a><a href="https://books.ebalbharati.in/" target="_blank">३ री</a><a href="https://books.ebalbharati.in/" target="_blank">४ थी</a><a href="https://books.ebalbharati.in/" target="_blank">५ वी</a><a href="https://books.ebalbharati.in/" target="_blank">६ वी</a><a href="https://books.ebalbharati.in/" target="_blank">७ वी</a><a href="https://books.ebalbharati.in/" target="_blank">८ वी</a></div><a href="https://books.ebalbharati.in/" target="_blank" rel="noopener">अधिकृत बालभारती पुस्तके उघडा ↗</a></div></div></section>
+<footer class="footer">© 2026 AI Tichki Education Studio · Madhukar Mali, Solapur · कवी – काव्यकुंज</footer>
 </body></html>
